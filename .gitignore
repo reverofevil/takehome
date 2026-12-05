@@ -1,0 +1,12 @@
+# Dependencies, credentials, and generated local files.
+node_modules/
+.pnpm-store/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+dist/
+coverage/
+.DS_Store
+temp.sh

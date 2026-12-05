@@ -1,0 +1,20 @@
+{
+  "name": "takehome",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bash -c 'ngrok http 3000 --url https://reflected-haphazard-duty.ngrok-free.dev --log stdout & tunnel_pid=$!; trap \"kill $tunnel_pid 2>/dev/null\" EXIT; node server.ts'",
+    "check": "pnpm run --parallel --aggregate-output --reporter=append-only \"/^check:.*/\"",
+    "check:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openpromo/meta": "0.13.0",
+    "pg": "^8.23.1",
+    "valibot": "^1.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "~7.0.2"
+  }
+}
