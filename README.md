@@ -1,3 +1,14 @@
+## AI statement
+
+Architecture was developed by me. Codex was used to
+- explain how to get an account with Meta API
+- do a `curl` test on how a workflow can be executed
+- review the architecture
+- generate code snippets that show how exactly to do queues with PG and SQS
+- generate the sample of the backend
+
+Unfortunately, could not spend much time on this :(
+
 ## Assumptions
 
 Listen for the next comment with
@@ -117,12 +128,3 @@ Transactional wrapper around Meta API is assumed to be supplied by `meta.ts` wit
 Listeners can be run by a single worker, but for observability and scalability reasons it's best to keep them in separate files, completely independent of each other, with a separate entry point that imports them. When the system scales so that a single worker is not enough, or if CPU/RAM graphs are too chaotic to understand execution of which of workflow items contributes to them, it's best to separate them.
 
 No further code organization was done, such as separating PG queries into a typed layer, migration tooling, abstracting workflow tasks to be reusable etc.
-
-## AI statement
-
-Architecture was developed by me. Codex was used to
-- explain how to get an account with Meta API
-- do a `curl` test on how a workflow can be executed
-- review the architecture
-- generate code snippets that show how exactly to do queues with PG and SQS
-- generate the sample of the backend
